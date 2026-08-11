@@ -1,0 +1,50 @@
+---
+import Layout from '../components/Layout.astro';
+import TypedLede from '../components/TypedLede.astro';
+import SkillsMarquee from '../components/SkillsMarquee.astro';
+---
+
+<Layout
+  title="About — Ayush Tripathi"
+  description="Cybersecurity student from Delhi, India writing about Linux, networking, and cryptography."
+  canonicalPath="/about/"
+>
+  <main class="content-shell" data-pagefind-body>
+    <div class="page-hero">
+      <h1 class="visually-hidden">About</h1>
+      <TypedLede text="Cybersecurity student writing about Linux, networking, and cryptography." />
+    </div>
+
+    <div class="section" style="max-width: var(--max);">
+      <div class="about-grid">
+        <div class="about-me">
+          <div class="about-card">
+            <h3>About</h3>
+            <div class="about-prose">
+              <p>I'm Ayush. I do security work — networks, Linux, web security, and lately a lot of AI — mostly because I like taking things apart to see how they break.</p>
+              <p>Most of what I know I picked up by doing rather than reading: TryHackMe, PortSwigger's Web Security Academy, pwn.college — pentesting, web exploits, networking fundamentals, the usual offensive security rabbit holes.</p>
+              <p>Lately I've been spending more time on software dev and AI, shipping small projects just to see if I can actually build the things I keep reading about. The overlap between AI and security is what I find most interesting right now, and it's probably where I want to end up long-term.</p>
+              <p>This site is basically a dump of that process — projects, write-ups, half-finished experiments, and notes from whatever rabbit hole ate my weekend.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="sidebar-card">
+            <h3>Education</h3>
+            <div class="edu-entry">
+              <p class="edu-degree">BS in Artificial Intelligence and Cybersecurity</p>
+              <p class="edu-school"><a href="https://www.iitp.ac.in" target="_blank" rel="noopener" style="color: var(--accent);">Indian Institute of Technology Patna</a> · currently studying</p>
+            </div>
+            <div class="edu-entry">
+              <p class="edu-degree">Self-taught in Linux &amp; networking</p>
+              <p class="edu-school"><span style="color: var(--accent);">Daily driver</span> · Latitude 7280 running <a href="https://omarchy.org" target="_blank" rel="noopener">Omarchy</a></p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <SkillsMarquee />
+  </main>
+</Layout>

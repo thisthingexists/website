@@ -1,0 +1,59 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../components/Layout.astro';
+import TypedLede from '../components/TypedLede.astro';
+import SkillsMarquee from '../components/SkillsMarquee.astro';
+
+const posts = (await getCollection('blog'))
+  .filter((post) => !post.data.draft)
+  .map((post) => ({ ...post, slug: post.id.replace(/\.(md|mdx)$/i, '') }))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const personSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Ayush Tripathi',
+  jobTitle: 'AI & Cybersecurity Student',
+  url: 'https://ayushtripathi.xyz',
+  sameAs: [
+    'https://github.com/thisthingexists',
+    'https://www.linkedin.com/in/ayushashank',
+    'https://x.com/thisthingexist',
+  ],
+  // Escape < so no value can ever close the inline <script> tag.
+}).replace(/</g, '\\u003c');
+---
+
+<Layout
+  title="Ayush Tripathi — AI & Cybersecurity Student"
+  description="Cybersecurity student writing about Linux, networking, and cryptography."
+  canonicalPath="/"
+>
+  <script type="application/ld+json" is:inline set:html={personSchema} />
+  <main class="content-shell">
+    <div class="page-hero">
+      <h1 class="visually-hidden">Home</h1>
+      <TypedLede text="Learning AI, exploring cybersecurity, and spending way too much time in Linux." />
+    </div>
+
+    <section class="section" aria-label="Recent posts">
+      {posts.length === 0 ? (
+        <p class="empty-note">No posts yet, check back soon.</p>
+      ) : (
+        <nav class="commit-tree" aria-label="Recent posts">
+          <a class="commit-tree-head" href="/blog/" title="All posts">Blog</a>
+          {posts.map((post) => (
+            <a href={`/blog/${post.slug}/`}>
+              {post.data.title}
+              <span class="commit-tree-date">{post.data.date.toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</span>
+            </a>
+          ))}
+          <a href="/about/">About</a>
+        </nav>
+      )}
+    </section>
+
+    <SkillsMarquee />
+  </main>
+</Layout>

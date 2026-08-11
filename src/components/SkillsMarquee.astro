@@ -1,0 +1,19 @@
+---
+// Replace with your own skills, tools, or interests.
+const skills = [
+  'Linux', 'Bash', 'Computer Networking', 'Cryptography',
+  'Python', 'Wireshark', 'Nmap', 'CTFs',
+  'Git', 'Cybersecurity', 'Privacy', 'Open Source',
+  'Arch Linux', 'Markdown', 'Problem Solving',
+];
+---
+
+<section class="skills-marquee" aria-label="Skills">
+  <ul class="visually-hidden">
+    {skills.map((skill) => <li>{skill}</li>)}
+  </ul>
+  {/* Two copies make the loop seamless; hidden from readers and search. */}
+  <div class="skills-track" aria-hidden="true" data-pagefind-ignore>
+    {[...skills, ...skills].map((skill) => <span class="skills-item">{skill}</span>)}
+  </div>
+</section>
