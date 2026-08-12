@@ -1235,12 +1235,20 @@ button.nav-icon-link {
 }
 
 .sidebar-card {
-    position: sticky;
-    top: 6rem;
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
     background: var(--bg-elevated);
     padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.sidebar-card:last-child {
+    margin-bottom: 0;
+}
+
+.about-grid aside {
+    position: sticky;
+    top: 6rem;
 }
 
 .sidebar-card h3 {
@@ -1391,8 +1399,11 @@ button.nav-icon-link {
         display: block;
     }
 
-    .sidebar-card {
+    .about-grid aside {
         position: static;
+    }
+
+    .sidebar-card {
         margin-top: 3rem;
     }
 }
