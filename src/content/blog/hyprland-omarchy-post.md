@@ -2,6 +2,10 @@
 title: "My Linux Desktop: Why I Switched to Hyprland (via Omarchy)"
 description: "From GNOME to Hyprland — why I switched, what Omarchy gives out of the box, what I customized, and what still isn't perfect."
 date: 2026-08-11
+tags:
+  - Linux
+  - Arch Linux
+  - Open Source
 draft: false
 ---
 

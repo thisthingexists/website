@@ -26,7 +26,7 @@ const personSchema = JSON.stringify({
 ---
 
 <Layout
-  title="Ayush Tripathi — AI & Cybersecurity Student"
+  title="Ayush Tripathi"
   description="Cybersecurity student writing about Linux, networking, and cryptography."
   canonicalPath="/"
 >
@@ -42,14 +42,13 @@ const personSchema = JSON.stringify({
         <p class="empty-note">No posts yet, check back soon.</p>
       ) : (
         <nav class="commit-tree" aria-label="Recent posts">
-          <a class="commit-tree-head" href="/blog/" title="All posts">Blog</a>
+          <a class="commit-tree-head" href="/blog/" title="All posts">Posts</a>
           {posts.map((post) => (
             <a href={`/blog/${post.slug}/`}>
               {post.data.title}
               <span class="commit-tree-date">{post.data.date.toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</span>
             </a>
           ))}
-          <a href="/about/">About</a>
         </nav>
       )}
     </section>

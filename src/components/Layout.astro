@@ -6,6 +6,7 @@ interface Props {
   description: string;
   canonicalPath?: string;
   ogType?: 'website' | 'article';
+  noindex?: boolean;
 }
 
 const {
@@ -13,6 +14,7 @@ const {
   description,
   canonicalPath = '/',
   ogType = 'website',
+  noindex = false,
 } = Astro.props;
 
 const site = 'https://ayushtripathi.xyz';
@@ -30,6 +32,7 @@ const currentPath = Astro.url.pathname;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f0eee9" />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title="Ayush Tripathi" href="/rss.xml" />
@@ -81,14 +84,14 @@ const currentPath = Astro.url.pathname;
           </summary>
           <div class="nav-menu-panel">
             <a href="/" aria-current={currentPath === '/' ? 'page' : undefined}>Home</a>
-            <a href="/blog/" aria-current={currentPath.startsWith('/blog') ? 'page' : undefined}>Blog</a>
+            <a href="/blog/" aria-current={currentPath.startsWith('/blog') ? 'page' : undefined}>Posts</a>
             <a href="/about/" aria-current={currentPath === '/about/' ? 'page' : undefined}>About</a>
           </div>
         </details>
 
         <div class="nav-links">
           <a href="/" aria-current={currentPath === '/' ? 'page' : undefined}>Home</a>
-          <a href="/blog/" aria-current={currentPath.startsWith('/blog') ? 'page' : undefined}>Blog</a>
+          <a href="/blog/" aria-current={currentPath.startsWith('/blog') ? 'page' : undefined}>Posts</a>
           <a href="/about/" aria-current={currentPath === '/about/' ? 'page' : undefined}>About</a>
         </div>
 

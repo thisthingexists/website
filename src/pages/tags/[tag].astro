@@ -1,0 +1,111 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../components/Layout.astro';
+import { skills, slugifyTag } from '../../lib/tags';
+
+export async function getStaticPaths() {
+  const [posts, projects] = await Promise.all([
+    getCollection('blog'),
+    getCollection('projects'),
+  ]);
+
+  const names = new Map<string, string>();
+  for (const item of [...posts, ...projects]) {
+    for (const tag of item.data.tags ?? []) {
+      names.set(slugifyTag(tag), tag);
+    }
+  }
+  for (const skill of skills) names.set(slugifyTag(skill), skill);
+
+  return [...names].map(([slug, name]) => ({ params: { tag: slug }, props: { name } }));
+}
+
+const { name } = Astro.props;
+const slug = Astro.params.tag!;
+
+const [posts, projects] = await Promise.all([
+  getCollection('blog'),
+  getCollection('projects'),
+]);
+
+const taggedPosts = posts
+  .filter((post) => !post.data.draft)
+  .filter((post) => (post.data.tags ?? []).some((tag) => slugifyTag(tag) === slug))
+  .map((post) => ({ ...post, slug: post.id.replace(/\.(md|mdx)$/i, '') }))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const taggedProjects = projects
+  .filter((project) => !project.data.draft)
+  .filter((project) => (project.data.tags ?? []).some((tag) => slugifyTag(tag) === slug))
+  .map((project) => ({ ...project, slug: project.id.replace(/\.(md|mdx)$/i, '') }))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const total = taggedPosts.length + taggedProjects.length;
+---
+
+<Layout
+  title={`#${slug} — Ayush Tripathi`}
+  description={`Posts and projects tagged "${name}".`}
+  canonicalPath={`/tags/${slug}/`}
+>
+  <main class="content-shell">
+    <section class="page-hero">
+      <p class="eyebrow"><span class="status-dot dot-blue"></span>tag</p>
+      <h1># {name}</h1>
+      <p class="hero-lede">
+        {total === 0 ? 'Nothing here yet — check back soon.' : `${total} item${total === 1 ? '' : 's'} tagged ${name}.`}{' '}
+        <a class="inline-link" href="/tags/">all tags</a>
+      </p>
+    </section>
+
+    {taggedPosts.length > 0 && (
+      <section class="section" aria-label="Posts">
+        <h2 class="section-label">Posts</h2>
+        <div class="post-list">
+          {taggedPosts.map((post) => (
+            <article class="post-card">
+              <a class="post-card-link" href={`/blog/${post.slug}/`}>
+                <div>
+                  <h2>{post.data.title}</h2>
+                  <p>{post.data.description}</p>
+                  <p class="post-card-meta">{post.data.date.toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</p>
+                </div>
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {taggedProjects.length > 0 && (
+      <section class="section" aria-label="Projects">
+        <h2 class="section-label">Projects</h2>
+        <div class="post-list">
+          {taggedProjects.map((project) => (
+            <article class="post-card">
+              <div class="post-card-body">
+                <h2>
+                  {project.data.url ? (
+                    <a href={project.data.url} target="_blank" rel="noopener">{project.data.title}</a>
+                  ) : project.data.repo ? (
+                    <a href={project.data.repo} target="_blank" rel="noopener">{project.data.title}</a>
+                  ) : (
+                    project.data.title
+                  )}
+                </h2>
+                <p>{project.data.description}</p>
+                <p class="post-card-meta">{project.data.date.toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {total === 0 && (
+      <section class="section">
+        <p style="color: var(--muted); font-family: var(--mono);">Nothing tagged # {name} yet.</p>
+      </section>
+    )}
+  </main>
+</Layout>

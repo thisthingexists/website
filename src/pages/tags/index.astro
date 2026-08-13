@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../components/Layout.astro';
+import TypedLede from '../../components/TypedLede.astro';
+import { skills, slugifyTag } from '../../lib/tags';
+
+const [posts, projects] = await Promise.all([
+  getCollection('blog'),
+  getCollection('projects'),
+]);
+
+const all = [
+  ...posts.filter((post) => !post.data.draft),
+  ...projects.filter((project) => !project.data.draft),
+];
+
+const counts = new Map<string, number>();
+for (const item of all) {
+  for (const tag of item.data.tags ?? []) {
+    const slug = slugifyTag(tag);
+    counts.set(slug, (counts.get(slug) ?? 0) + 1);
+  }
+}
+
+const tags = [...new Set(skills.map(slugifyTag))];
+for (const slug of counts.keys()) if (!tags.includes(slug)) tags.push(slug);
+tags.sort();
+---
+
+<Layout
+  title="Tags — Ayush Tripathi"
+  description="Posts and projects grouped by tag."
+  canonicalPath="/tags/"
+>
+  <main class="content-shell">
+    <section class="page-hero">
+      <h1 class="visually-hidden">Tags</h1>
+      <TypedLede text="Posts and projects grouped by tag." />
+    </section>
+
+    <section class="section" aria-label="Tags">
+      <div class="tag-cloud">
+        {tags.map((slug) => (
+          <a class="tag" href={`/tags/${slug}/`}>#{slug} {counts.has(slug) && <span class="tag-count">{counts.get(slug)}</span>}</a>
+        ))}
+      </div>
+    </section>
+  </main>
+</Layout>

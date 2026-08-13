@@ -964,6 +964,113 @@ button.nav-icon-link {
     color: var(--accent);
 }
 
+/* ===== Tags ===== */
+
+.post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.7rem 0 0 !important;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.14rem 0.6rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: color 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.tag:hover {
+    color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line-strong));
+    background: var(--accent-soft);
+}
+
+.tag-count {
+    color: var(--muted-2);
+    font-weight: 400;
+}
+
+.tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.tag-cloud .tag {
+    font-size: 0.78rem;
+    padding: 0.22rem 0.75rem;
+}
+
+.section-label {
+    margin: 0 0 0.25rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.post-card-body {
+    padding: 1.45rem 0;
+}
+
+.post-card-body h2 {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(1.45rem, 3vw, 2.05rem);
+    font-family: var(--mono);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.055em;
+}
+
+.post-card-body h2 a {
+    color: inherit;
+}
+
+.post-card-body h2 a:hover {
+    color: var(--accent);
+}
+
+.project-links {
+    display: flex;
+    gap: 1rem;
+    margin: 0.7rem 0 0 !important;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.project-links a {
+    color: var(--accent);
+}
+
+.project-links a:hover {
+    text-decoration: underline;
+}
+
+.inline-link {
+    color: var(--accent);
+    font-family: var(--mono);
+    font-weight: 600;
+}
+
+.inline-link:hover {
+    text-decoration: underline;
+}
+
+
 /* ===== Article layout ===== */
 
 .post-meta {

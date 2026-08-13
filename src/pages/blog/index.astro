@@ -11,17 +11,17 @@ const posts = (await getCollection('blog'))
 ---
 
 <Layout
-  title="Blog — Ayush Tripathi"
+  title="Posts — Ayush Tripathi"
   description="Writeups, command notes, and things I'm learning."
   canonicalPath="/blog/"
 >
   <main class="content-shell">
     <section class="page-hero">
-      <h1 class="visually-hidden">Blog</h1>
+      <h1 class="visually-hidden">Posts</h1>
       <TypedLede text="Writeups, command notes, and things I'm learning." />
     </section>
 
-    <section class="section" aria-label="Blog posts">
+    <section class="section" aria-label="Posts">
       {posts.length === 0 ? (
         <p style="color: var(--muted); font-family: var(--mono);">No posts yet, check back soon.</p>
       ) : (

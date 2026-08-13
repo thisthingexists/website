@@ -46,5 +46,10 @@ export default defineConfig({
     // blocks follow the active palette (defined in public/css/style.css).
     shikiConfig: { theme: 'css-variables' },
   },
-  integrations: [sitemap(), pagefindDev()],
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes('/about/') && !page.includes('/projects/'),
+    }),
+    pagefindDev(),
+  ],
 });

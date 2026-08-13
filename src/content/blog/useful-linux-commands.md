@@ -2,6 +2,11 @@
 title: "Useful commands to daily drive Linux"
 description: "Some useful linux commands that people keep forgetting"
 date: 2026-04-27
+tags:
+  - Linux
+  - Bash
+  - Arch Linux
+  - Markdown
 draft: false
 ---
 

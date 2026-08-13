@@ -1,0 +1,66 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../components/Layout.astro';
+import TypedLede from '../components/TypedLede.astro';
+import SkillsMarquee from '../components/SkillsMarquee.astro';
+import { slugifyTag } from '../lib/tags';
+
+const projects = (await getCollection('projects'))
+  .filter((project) => !project.data.draft)
+  .map((project) => ({ ...project, slug: project.id.replace(/\.(md|mdx)$/i, '') }))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<Layout
+  title="Projects — Ayush Tripathi"
+  description="Things I've built and tinkered with."
+  canonicalPath="/projects/"
+>
+  <main class="content-shell">
+    <section class="page-hero">
+      <h1 class="visually-hidden">Projects</h1>
+      <TypedLede text="Things I've built and tinkered with." />
+    </section>
+
+    <section class="section" aria-label="Projects">
+      {projects.length === 0 ? (
+        <p style="color: var(--muted); font-family: var(--mono);">No projects yet, check back soon.</p>
+      ) : (
+        <div class="post-list">
+          {projects.map((project) => (
+            <article class="post-card">
+              <div class="post-card-body">
+                <h2>
+                  {project.data.url ? (
+                    <a href={project.data.url} target="_blank" rel="noopener">{project.data.title}</a>
+                  ) : project.data.repo ? (
+                    <a href={project.data.repo} target="_blank" rel="noopener">{project.data.title}</a>
+                  ) : (
+                    project.data.title
+                  )}
+                </h2>
+                <p>{project.data.description}</p>
+                <p class="post-card-meta">{project.data.date.toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</p>
+                {project.data.tags.length > 0 && (
+                  <p class="post-tags">
+                    {project.data.tags.map((tag) => (
+                      <a class="tag" href={`/tags/${slugifyTag(tag)}/`}>#{slugifyTag(tag)}</a>
+                    ))}
+                  </p>
+                )}
+                {(project.data.url || project.data.repo) && (
+                  <p class="project-links">
+                    {project.data.url && <a href={project.data.url} target="_blank" rel="noopener">site ↗</a>}
+                    {project.data.repo && <a href={project.data.repo} target="_blank" rel="noopener">repo ↗</a>}
+                  </p>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
+
+    <SkillsMarquee />
+  </main>
+</Layout>
