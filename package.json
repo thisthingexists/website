@@ -1,14 +1,14 @@
 {
-  "name": "astro-palette",
+  "name": "ayushtripathi-xyz",
   "private": true,
   "license": "AGPL-3.0-or-later",
-  "description": "A minimal Astro theme for personal sites and blogs",
+  "description": "Personal portfolio and blog of Ayush Tripathi, built with Astro",
   "keywords": [
     "astro",
     "withastro",
-    "astro-theme",
-    "astro-template",
-    "blog"
+    "blog",
+    "portfolio",
+    "cybersecurity"
   ],
   "type": "module",
   "scripts": {

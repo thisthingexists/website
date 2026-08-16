@@ -1,10 +1,12 @@
-# Astro Palette
+# ayushtripathi.xyz
 
-A blog and personal site theme for Astro with a terminal look and 18 switchable color palettes. The build output is fully static, with no client-side framework and no analytics.
+The source for my personal portfolio and blog, built with [Astro](https://astro.build). A terminal-style theme with 18 switchable color palettes, fully static with no client-side framework and no analytics.
 
-**[Demo](https://astro-palette.8limb.dev/)**
+**[Visit ayushtripathi.xyz](https://ayushtripathi.xyz)**
 
-Based on the website theme from [herdr](https://github.com/ogulcancelik/herdr) by Oğulcan Çelik, distributed under the same AGPL-3.0-or-later license.
+Learning AI, exploring cybersecurity, and spending way too much time in Linux. I write about Linux, networking, cryptography, and whatever rabbit hole ate my weekend.
+
+This site is built from [astro-palette](https://github.com/joshruggles/astro-palette) by [Josh Ruggles](https://github.com/joshruggles), with customizations on top — a projects page, an about page, and personal content. I downloaded the theme directly rather than forking it, so this credit matters: thank you Josh for the original work.
 
 ## Screenshots
 
@@ -22,12 +24,13 @@ Based on the website theme from [herdr](https://github.com/ogulcancelik/herdr) b
 
 ## Features
 
+- Home, blog, about, and projects pages, an RSS feed, and a sitemap
 - 18 color palettes (Catppuccin, Nord, Dracula, Gruvbox, Tokyo Night, Rosé Pine, Kanagawa, Solarized, and others), defined as plain CSS variables and switchable at runtime
-- Home, blog, and about pages, an RSS feed, and a sitemap
 - Client-side search via [Pagefind](https://pagefind.app), opened with Ctrl/Cmd+K, with shell-style history recall on the arrow keys
 - Table of contents on posts, generated from level-two headings
-- Optional [Remark42](https://remark42.com) comments
+- Tag pages generated from post frontmatter
 - JetBrains Mono throughout, with code blocks highlighted to match the active palette
+- No client-side framework, no analytics
 
 ## Getting started
 
@@ -41,24 +44,11 @@ npm run check     # astro type checking
 
 Search queries the Pagefind index in `dist/`, so run `npm run build` once before search will return results in dev.
 
-## Customizing
-
-The theme ships with placeholder values. Search the project for `example.com`, `Your Name`, `your-username`, and the `Palette` site name, and replace them in:
-
-- `astro.config.mjs`: the `site` domain
-- `src/components/Layout.astro`: site name, social links, footer
-- `src/pages/index.astro`: tagline and person schema
-- `src/pages/about.astro`: bio and education
-- `src/components/SkillsMarquee.astro`: skills list
-- `src/pages/rss.xml.ts` and `src/pages/blog/[slug].astro`: feed and author metadata
-- `public/robots.txt` and `public/.well-known/security.txt`: domain and contact
-- `public/assets/og.png`: social preview image, 1200x630 (a plain placeholder is included)
-
-Comments stay disabled unless you run a Remark42 instance. The configuration is at the bottom of `src/pages/blog/[slug].astro`; remove the comments section there if you don't want it.
-
 ## Writing posts
 
-Posts are markdown files in `src/content/blog/` with `title`, `description`, `date`, and optional `draft` frontmatter. `example-post.md` shows the frontmatter and the supported markdown.
+Posts are markdown files in `src/content/blog/` with `title`, `description`, `date`, optional `draft`, and `tags` frontmatter. `src/content/blog/` is scanned for the home page and blog index, and tags generate their own pages.
+
+Projects are markdown files in `src/content/projects/` with `title`, `description`, `date`, optional `draft`, `tags`, and optional `url` and `repo` frontmatter. `example-project.md` shows the supported frontmatter.
 
 ## Project structure
 
@@ -66,7 +56,8 @@ Posts are markdown files in `src/content/blog/` with `title`, `description`, `da
 src/
   components/     Layout (nav, search, theme switcher), TypedLede, SkillsMarquee
   content/blog/   posts as markdown
-  pages/          index (home), blog/, about, 404, rss
+  content/projects/  projects as markdown
+  pages/          index (home), blog/, about, projects, 404, rss
 public/
   css/style.css   all styling, including palette definitions
   assets/         font, og image
@@ -78,6 +69,7 @@ public/
 
 Credits:
 
-- Base theme: [herdr](https://github.com/ogulcancelik/herdr) website theme (AGPL-3.0-or-later)
+- Theme: [astro-palette](https://github.com/joshruggles/astro-palette) by [Josh Ruggles](https://github.com/joshruggles) (AGPL-3.0-or-later)
+- Base theme: [herdr](https://github.com/ogulcancelik/herdr) website theme by Oğulcan Çelik (AGPL-3.0-or-later)
 - Font: [JetBrains Mono](https://www.jetbrains.com/lp/mono/), under the [SIL Open Font License 1.1](https://github.com/JetBrains/JetBrainsMono/blob/master/OFL.txt)
 - Search: [Pagefind](https://pagefind.app) (MIT)
